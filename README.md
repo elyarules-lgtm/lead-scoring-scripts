@@ -1,2 +1,5 @@
 # lead-scoring-scripts
-Algorithme de segmentation de leads marketing: - +50 pts si ≥3 emails ouverts (leads "chauds") - +5 pts par email ouvert   - -10 pts par mois d'inactivité - Score final: 0-100
+Segmentation de leads selon leur activity:
+- +10pts/email lu, +5pts/site visité, RDV=100pts (HOT)
+- -10pts/mois inactivité, 
+- Score final: 0-100
