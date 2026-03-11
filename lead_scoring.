@@ -1,0 +1,52 @@
+# Segmentation des leads marketing
+# Score: 0-100. Règles: email lu (+10pts), site visité (+5pts), RDV = HOT
+# Pénalité: -10pts par mois d'inactivité
+
+leads = [
+    {"nom": "Alice Dupont", "emails_lus": 4, "site_visite": True, "rdv": False, "mois_inactif": 0},
+    {"nom": "Bob Martin", "emails_lus": 2, "site_visite": True, "rdv": True, "mois_inactif": 1},
+    {"nom": "Claire Lefèvre", "emails_lus": 5, "site_visite": False, "rdv": False, "mois_inactif": 0},
+    {"nom": "David Roux", "emails_lus": 3, "site_visite": True, "rdv": False, "mois_inactif": 2},
+    {"nom": "Emma Blanc", "emails_lus": 1, "site_visite": False, "rdv": True, "mois_inactif": 0},
+    {"nom": "Frank Durand", "emails_lus": 6, "site_visite": True, "rdv": False, "mois_inactif": 0},
+    {"nom": "Sophie Petit", "emails_lus": 0, "site_visite": True, "rdv": False, "mois_inactif": 3},
+    {"nom": "Lucas Morel", "emails_lus": 4, "site_visite": False, "rdv": True, "mois_inactif": 1},
+    {"nom": "Julie Simon", "emails_lus": 2, "site_visite": True, "rdv": False, "mois_inactif": 0},
+    {"nom": "Pierre Leroy", "emails_lus": 7, "site_visite": True, "rdv": False, "mois_inactif": 0}
+]
+
+def calculer_score(lead):
+    score = 0
+    
+    # Emails lus: +10pts chacun
+    score += lead["emails_lus"] * 10
+    
+    # Site visité: +5pts
+    if lead["site_visite"]:
+        score += 5
+        print(f"{lead['nom']}: Site visité +5pts")
+    
+    # RDV = lead HOT (priorité)
+    if lead["rdv"]:
+        score = 100  # Automatiquement en vente
+        print(f"{lead['nom']}: RDV → LEAD HOT (100pts)")
+        return score
+    
+    # Pénalité inactivité
+    penalite = lead["mois_inactif"] * 10
+    score -= penalite
+    print(f"{lead['nom']}: {lead['emails_lus']} emails → +{lead['emails_lus']*10}pts, -{penalite}pts inactif")
+    
+    # Limite 0-100
+    return max(0, min(100, score))
+
+# Calcul et tri
+for lead in leads:
+    lead["score"] = calculer_score(lead)
+    lead["statut"] = "HOT" if lead["score"] >= 70 or lead["rdv"] else "FROID"
+
+leads.sort(key=lambda x: x["score"], reverse=True)
+
+print("\n=== SEGMENTATION LEADS MARKETING ===")
+for lead in leads:
+    print(f"{lead['nom']:<12} | Score: {lead['score']:>3} | {lead['statut']}")
